@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: './tests',
   timeout: 30000,
   retries: process.env.CI ? 2 : 1,
-  workers: process.env.CI ? 4 : undefined,
+  workers: process.env.CI ? 2 : undefined,
   fullyParallel: true,
   globalSetup: './global-setup.ts',
   use: {

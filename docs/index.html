@@ -556,9 +556,9 @@
     <h2>Clean, Readable Tests</h2>
     <p class="section-intro">Tests read like plain English. Any developer can understand and maintain them.</p>
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('login')">Login Tests</button>
-      <button class="tab-btn" onclick="showTab('cart')">Cart Tests</button>
-      <button class="tab-btn" onclick="showTab('page-object')">Page Object</button>
+      <button class="tab-btn active" onclick="showTab('login', event)">Login Tests</button>
+      <button class="tab-btn" onclick="showTab('cart', event)">Cart Tests</button>
+      <button class="tab-btn" onclick="showTab('page-object', event)">Page Object</button>
     </div>
     <pre class="code-block active" id="tab-login"><span class="cm">// tests/login.spec.ts</span>
 <span class="kw">import</span> { test, expect } <span class="kw">from</span> <span class="str">'../fixtures'</span>;
@@ -730,9 +730,9 @@ test.describe(<span class="str">'Cart'</span>, () => {
     <h2>Up and Running in 3 Steps</h2>
     <p class="section-intro">No complex setup. No vendor lock-in. Just clone, configure, run.</p>
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab2('local')">Local</button>
-      <button class="tab-btn" onclick="showTab2('docker')">Docker</button>
-      <button class="tab-btn" onclick="showTab2('ci')">GitHub Actions</button>
+      <button class="tab-btn active" onclick="showTab2('local', event)">Local</button>
+      <button class="tab-btn" onclick="showTab2('docker', event)">Docker</button>
+      <button class="tab-btn" onclick="showTab2('ci', event)">GitHub Actions</button>
     </div>
     <pre class="code-block active" id="tab2-local"><span class="cm"># 1. Clone the repository</span>
 git clone https://github.com/PetreCostin/playwright-browser-automation-tests.git
@@ -792,17 +792,17 @@ ADMIN_PASSWORD     <span class="cm"># admin password</span>
 </footer>
 
 <script>
-  function showTab(id) {
+  function showTab(id, event) {
     document.querySelectorAll('#code .code-block').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('#code .tab-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + id).classList.add('active');
-    event.target.classList.add('active');
+    event.currentTarget.classList.add('active');
   }
-  function showTab2(id) {
+  function showTab2(id, event) {
     document.querySelectorAll('#quickstart .code-block').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('#quickstart .tab-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab2-' + id).classList.add('active');
-    event.target.classList.add('active');
+    event.currentTarget.classList.add('active');
   }
 </script>
 
