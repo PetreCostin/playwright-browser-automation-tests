@@ -1,14 +1,34 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
+import { STORAGE_STATE } from './utils/constants';
+
+export { STORAGE_STATE };
 
 export default defineConfig({
   testDir: './tests',
   timeout: 30000,
   retries: 1,
+  workers: process.env.CI ? 2 : undefined,
+  globalSetup: './global-setup.ts',
   use: {
-    baseURL: 'https://example.com',
+    baseURL: process.env.TEST_BASE_URL ?? 'https://example.com',
     headless: true,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
+    trace: 'retain-on-failure',
   },
   reporter: [['html', { open: 'never' }]],
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
+  ],
 });
