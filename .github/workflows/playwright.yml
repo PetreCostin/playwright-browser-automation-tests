@@ -59,7 +59,7 @@ jobs:
 
       - name: Upload blob report for merge
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shard }}
           path: browser-testing-playwright/blob-report/
@@ -67,7 +67,7 @@ jobs:
 
       - name: Upload Allure results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-results-${{ matrix.shard }}
           path: browser-testing-playwright/allure-results/
@@ -75,7 +75,7 @@ jobs:
 
       - name: Upload test results (traces, screenshots, videos) on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-${{ matrix.shard }}
           path: browser-testing-playwright/test-results/
@@ -124,14 +124,14 @@ jobs:
         run: npx allure generate allure-results --clean -o allure-report
 
       - name: Upload merged HTML report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: browser-testing-playwright/playwright-report/
           retention-days: 30
 
       - name: Upload Allure report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-report
           path: browser-testing-playwright/allure-report/
