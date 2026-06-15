@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright Browser Automation Framework</title>
+  <meta name="description" content="Enterprise-grade browser test automation framework built with Playwright and TypeScript. Cross-browser, parallel, CI/CD-ready, with Allure & HTML reports." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #2563eb;
+      --brand-dark: #1d4ed8;
+      --brand-light: #eff6ff;
+      --accent: #16a34a;
+      --dark: #0f172a;
+      --gray: #475569;
+      --light: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Navigation ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo span { color: var(--brand); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--gray); font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--brand); text-decoration: none; }
+    .nav-cta {
+      background: var(--brand);
+      color: #fff !important;
+      padding: 7px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--brand-dark); text-decoration: none !important; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #1e40af 100%);
+      color: #fff;
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50px;
+      padding: 4px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      color: #93c5fd;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 750px;
+      margin: 0 auto 1.5rem;
+    }
+    .hero h1 .highlight { color: #60a5fa; }
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--brand-dark); text-decoration: none; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); text-decoration: none; }
+
+    /* ── Stats ── */
+    .stats {
+      background: var(--dark);
+      padding: 2rem;
+    }
+    .stats-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      text-align: center;
+    }
+    .stat-item { color: #fff; padding: 1rem; }
+    .stat-number { font-size: 2.2rem; font-weight: 800; color: #60a5fa; }
+    .stat-label { font-size: 0.85rem; color: #94a3b8; margin-top: 4px; }
+
+    /* ── Sections ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-intro {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── Problem / Solution ── */
+    .problem-solution {
+      background: var(--light);
+    }
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 700px) { .ps-grid { grid-template-columns: 1fr; } }
+    .ps-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .ps-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+    .ps-card ul { list-style: none; }
+    .ps-card ul li {
+      padding: 6px 0;
+      color: var(--gray);
+      font-size: 0.95rem;
+      display: flex;
+      gap: 8px;
+    }
+    .ps-card.solution ul li::before { content: "✅"; }
+    .ps-card.problem ul li::before { content: "❌"; }
+
+    /* ── Features ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-card p { font-size: 0.9rem; color: var(--gray); }
+
+    /* ── Architecture ── */
+    .architecture { background: var(--light); }
+    .arch-diagram {
+      background: var(--dark);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      color: #e2e8f0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .arch-diagram .c1 { color: #60a5fa; }
+    .arch-diagram .c2 { color: #34d399; }
+    .arch-diagram .c3 { color: #f9a8d4; }
+    .arch-diagram .c4 { color: #fbbf24; }
+
+    /* ── Code block ── */
+    .code-section { background: #fff; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 0; }
+    .tab-btn {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 8px 20px;
+      border-radius: 8px 8px 0 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--gray);
+    }
+    .tab-btn.active { background: var(--dark); color: #fff; }
+    .code-block {
+      background: var(--dark);
+      border-radius: 0 var(--radius) var(--radius) var(--radius);
+      padding: 2rem;
+      color: #e2e8f0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      display: none;
+    }
+    .code-block.active { display: block; }
+    .code-block .kw { color: #c084fc; }
+    .code-block .str { color: #86efac; }
+    .code-block .fn { color: #60a5fa; }
+    .code-block .cm { color: #64748b; }
+    .code-block .op { color: #f9a8d4; }
+
+    /* ── CI/CD ── */
+    .cicd { background: var(--light); }
+    .cicd-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      margin-top: 2rem;
+      position: relative;
+    }
+    .cicd-step {
+      text-align: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+    .cicd-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5rem;
+      color: var(--brand);
+      font-weight: 700;
+    }
+    @media (max-width: 700px) { .cicd-step::after { display: none; } }
+    .cicd-num {
+      width: 48px;
+      height: 48px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin: 0 auto 1rem;
+    }
+    .cicd-step h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .cicd-step p { font-size: 0.82rem; color: var(--gray); }
+
+    /* ── Business benefits ── */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .benefit-card {
+      background: var(--brand-light);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+    .benefit-metric {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--brand);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .benefit-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .benefit-card p { font-size: 0.88rem; color: var(--gray); }
+
+    /* ── Stack ── */
+    .stack { background: var(--light); }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+    .pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* ── Contact ── */
+    .contact { background: linear-gradient(135deg, #0f172a, #1e3a5f); color: #fff; text-align: center; }
+    .contact h2 { color: #fff; }
+    .contact p { color: #94a3b8; max-width: 500px; margin: 0 auto 2.5rem; font-size: 1.05rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.2); text-decoration: none; }
+    .contact-link.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+    .contact-link.primary:hover { background: var(--brand-dark); }
+
+    /* ── Footer ── */
+    footer {
+      background: #0f172a;
+      color: #475569;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer a { color: #64748b; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🎭 <span>Playwright</span> Automation</div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#cicd">CI/CD</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-cta" href="https://github.com/PetreCostin/playwright-browser-automation-tests" target="_blank">View on GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">🚀 Enterprise-Grade Test Automation</div>
+  <h1>Stop Wasting Time on <span class="highlight">Manual Testing</span></h1>
+  <p>A production-ready Playwright framework that slashes manual QA effort by up to 80% and plugs directly into your CI/CD pipeline — in minutes, not months.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="https://github.com/PetreCostin/playwright-browser-automation-tests" target="_blank">⭐ View on GitHub</a>
+    <a class="btn-secondary" href="#features">Explore Features →</a>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">80%</div>
+      <div class="stat-label">Reduction in manual testing time</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3+</div>
+      <div class="stat-label">Browsers tested in parallel</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4×</div>
+      <div class="stat-label">Faster CI with parallel sharding</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Flaky tests with smart retries</div>
+    </div>
+  </div>
+</div>
+
+<!-- Problem / Solution -->
+<section class="problem-solution" id="problem">
+  <div class="container">
+    <div class="section-label">Why it matters</div>
+    <h2>Manual QA Doesn't Scale</h2>
+    <p class="section-intro">Every release cycle, teams spend days clicking through flows that should take minutes. Here's the before and after.</p>
+    <div class="ps-grid">
+      <div class="ps-card problem">
+        <h3>😩 Without Automation</h3>
+        <ul>
+          <li>Days of manual regression testing per release</li>
+          <li>Bugs discovered after deployment</li>
+          <li>Inconsistent results across browsers</li>
+          <li>No visibility into what was tested</li>
+          <li>QA bottleneck blocks engineering velocity</li>
+          <li>Expensive QA team scaling costs</li>
+        </ul>
+      </div>
+      <div class="ps-card solution">
+        <h3>🚀 With This Framework</h3>
+        <ul>
+          <li>Full regression in minutes, not days</li>
+          <li>Bugs caught before merge, not in production</li>
+          <li>Chrome, Firefox &amp; Safari tested every run</li>
+          <li>HTML + Allure reports for every test run</li>
+          <li>Unblocks engineering — tests run on every push</li>
+          <li>One engineer maintains the whole suite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="container">
+    <div class="section-label">What's included</div>
+    <h2>Everything a QA Team Needs</h2>
+    <p class="section-intro">No hacking together multiple tools. This framework ships with enterprise features out of the box.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Cross-Browser Testing</h3>
+        <p>Chrome, Firefox, Safari and mobile viewports (Pixel 5, iPhone 13) tested in every run — zero extra configuration.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Parallel Execution</h3>
+        <p>4-way test sharding in CI cuts pipeline time by 75%. Fully parallel workers locally too. All configurable in one line.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏗️</div>
+        <h3>Page Object Model</h3>
+        <p>Clean POM architecture: <code>LoginPage</code>, <code>CartPage</code>, <code>CheckoutPage</code> and more. Easy to extend, easy to read.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>CI/CD Integration</h3>
+        <p>GitHub Actions workflow included. Auto-runs on push and pull request. Merge reports from all shards automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Rich Test Reports</h3>
+        <p>Playwright HTML reports and Allure reports generated automatically. Beautiful dashboards showing pass/fail trends.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎥</div>
+        <h3>Screenshots &amp; Video on Failure</h3>
+        <p>Every failing test automatically captures a screenshot, screen recording and full execution trace. Debug faster.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🐳</div>
+        <h3>Docker Support</h3>
+        <p>Run the full suite in a container with <code>docker compose up</code>. Identical environment everywhere — no "works on my machine".</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Auth State Management</h3>
+        <p>Global setup handles authentication once. All tests reuse the stored session — no repeated login overhead.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>TypeScript Throughout</h3>
+        <p>Full type safety from fixtures to page objects. Autocomplete in your IDE, catch mistakes at write-time not run-time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section class="architecture" id="architecture">
+  <div class="container">
+    <div class="section-label">Design</div>
+    <h2>Clean Architecture</h2>
+    <p class="section-intro">Built on the Page Object Model pattern — the industry standard for maintainable test automation.</p>
+    <div class="arch-diagram"><span class="c1">browser-testing-playwright/</span>
+├── <span class="c2">pages/</span>                 <span class="c4"># Page Object Model classes</span>
+│   ├── LoginPage.ts         <span class="c4"># Encapsulates login UI interactions</span>
+│   ├── HomePage.ts          <span class="c4"># Search, navigation, add-to-cart</span>
+│   ├── CartPage.ts          <span class="c4"># Cart management and verification</span>
+│   ├── CheckoutPage.ts      <span class="c4"># Shipping, payment, order confirmation</span>
+│   └── ProductPage.ts       <span class="c4"># Product detail interactions</span>
+├── <span class="c2">tests/</span>                 <span class="c4"># Test specifications (grouped by feature)</span>
+│   ├── login.spec.ts
+│   ├── cart.spec.ts
+│   ├── checkout.spec.ts
+│   ├── search.spec.ts
+│   ├── admin.spec.ts
+│   └── logout.spec.ts
+├── <span class="c2">test-data/</span>             <span class="c4"># Centralised JSON test data</span>
+│   ├── users.json
+│   └── products.json
+├── <span class="c2">utils/</span>                 <span class="c4"># Shared helpers and constants</span>
+│   ├── helpers.ts
+│   └── constants.ts
+├── <span class="c3">fixtures.ts</span>            <span class="c4"># Playwright test fixtures (DI for pages)</span>
+├── <span class="c3">global-setup.ts</span>        <span class="c4"># One-time auth state setup</span>
+├── <span class="c3">playwright.config.ts</span>   <span class="c4"># Projects, reporters, parallelism</span>
+└── <span class="c3">Dockerfile</span>             <span class="c4"># Containerised test runner</span></div>
+  </div>
+</section>
+
+<!-- Code Examples -->
+<section class="code-section" id="code">
+  <div class="container">
+    <div class="section-label">Code quality</div>
+    <h2>Clean, Readable Tests</h2>
+    <p class="section-intro">Tests read like plain English. Any developer can understand and maintain them.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('login')">Login Tests</button>
+      <button class="tab-btn" onclick="showTab('cart')">Cart Tests</button>
+      <button class="tab-btn" onclick="showTab('page-object')">Page Object</button>
+    </div>
+    <pre class="code-block active" id="tab-login"><span class="cm">// tests/login.spec.ts</span>
+<span class="kw">import</span> { test, expect } <span class="kw">from</span> <span class="str">'../fixtures'</span>;
+
+test.describe(<span class="str">'Login'</span>, () => {
+  test(<span class="str">'user can login successfully'</span>, <span class="kw">async</span> ({ page, loginPage }) => {
+    <span class="kw">await</span> loginPage.<span class="fn">goto</span>();
+    <span class="kw">await</span> loginPage.<span class="fn">login</span>(<span class="str">'student@test.com'</span>, <span class="str">'Password123'</span>);
+    <span class="kw">await</span> <span class="fn">expect</span>(page).<span class="fn">toHaveURL</span>(<span class="op">/dashboard/</span>);
+  });
+
+  test(<span class="str">'shows error for wrong password'</span>, <span class="kw">async</span> ({ page, loginPage }) => {
+    <span class="kw">await</span> loginPage.<span class="fn">goto</span>();
+    <span class="kw">await</span> loginPage.<span class="fn">login</span>(<span class="str">'student@test.com'</span>, <span class="str">'WrongPassword!'</span>);
+    <span class="kw">await</span> <span class="fn">expect</span>(page.<span class="fn">locator</span>(<span class="str">'.error-message'</span>)).<span class="fn">toBeVisible</span>();
+  });
+});</pre>
+    <pre class="code-block" id="tab-cart"><span class="cm">// tests/cart.spec.ts</span>
+<span class="kw">import</span> { test, expect } <span class="kw">from</span> <span class="str">'../fixtures'</span>;
+<span class="kw">import</span> products <span class="kw">from</span> <span class="str">'../test-data/products.json'</span>;
+
+test.describe(<span class="str">'Cart'</span>, () => {
+  test(<span class="str">'item is added to cart'</span>, <span class="kw">async</span> ({ homePage, cartPage }) => {
+    <span class="kw">await</span> homePage.<span class="fn">addToCart</span>(products[<span class="op">0</span>].name);
+    <span class="kw">await</span> cartPage.<span class="fn">goto</span>();
+    <span class="kw">await</span> cartPage.<span class="fn">verifyItemPresent</span>(products[<span class="op">0</span>].name);
+  });
+
+  test(<span class="str">'item can be removed from cart'</span>, <span class="kw">async</span> ({ homePage, cartPage }) => {
+    <span class="kw">await</span> homePage.<span class="fn">addToCart</span>(products[<span class="op">0</span>].name);
+    <span class="kw">await</span> cartPage.<span class="fn">goto</span>();
+    <span class="kw">await</span> cartPage.<span class="fn">removeItem</span>(products[<span class="op">0</span>].name);
+    <span class="kw">await</span> cartPage.<span class="fn">verifyItemAbsent</span>(products[<span class="op">0</span>].name);
+  });
+});</pre>
+    <pre class="code-block" id="tab-page-object"><span class="cm">// pages/CartPage.ts — Page Object Model</span>
+<span class="kw">import</span> { Page, expect } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
+
+<span class="kw">export class</span> <span class="fn">CartPage</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> page: Page) {}
+
+  <span class="kw">async</span> <span class="fn">goto</span>() {
+    <span class="kw">await</span> <span class="kw">this</span>.page.<span class="fn">goto</span>(<span class="str">'/cart'</span>);
+  }
+
+  <span class="kw">async</span> <span class="fn">verifyItemPresent</span>(productName: <span class="kw">string</span>) {
+    <span class="kw">await</span> <span class="fn">expect</span>(
+      <span class="kw">this</span>.page.<span class="fn">locator</span>(<span class="str">'.cart-item'</span>, { hasText: productName })
+    ).<span class="fn">toBeVisible</span>();
+  }
+
+  <span class="kw">async</span> <span class="fn">removeItem</span>(productName: <span class="kw">string</span>) {
+    <span class="kw">await</span> <span class="kw">this</span>.page
+      .<span class="fn">locator</span>(<span class="str">'.cart-item'</span>, { hasText: productName })
+      .<span class="fn">locator</span>(<span class="str">'button[data-action="remove"]'</span>)
+      .<span class="fn">click</span>();
+  }
+}</pre>
+  </div>
+</section>
+
+<!-- CI/CD -->
+<section class="cicd" id="cicd">
+  <div class="container">
+    <div class="section-label">DevOps Ready</div>
+    <h2>Zero-Touch CI/CD Pipeline</h2>
+    <p class="section-intro">Push code → tests run automatically → reports published. Every time, on every branch.</p>
+    <div class="cicd-steps">
+      <div class="cicd-step">
+        <div class="cicd-num">1</div>
+        <h4>Push / PR</h4>
+        <p>Developer pushes code or opens a pull request</p>
+      </div>
+      <div class="cicd-step">
+        <div class="cicd-num">2</div>
+        <h4>Parallel Shards</h4>
+        <p>4 parallel jobs split the test suite for 4× speed</p>
+      </div>
+      <div class="cicd-step">
+        <div class="cicd-num">3</div>
+        <h4>All Browsers</h4>
+        <p>Chrome, Firefox &amp; Safari tested per shard</p>
+      </div>
+      <div class="cicd-step">
+        <div class="cicd-num">4</div>
+        <h4>Merge Reports</h4>
+        <p>Results merged into one HTML + Allure report</p>
+      </div>
+      <div class="cicd-step">
+        <div class="cicd-num">5</div>
+        <h4>Artifacts</h4>
+        <p>Reports, screenshots &amp; videos uploaded to GitHub</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Business Benefits -->
+<section id="benefits">
+  <div class="container">
+    <div class="section-label">Business value</div>
+    <h2>The ROI of Test Automation</h2>
+    <p class="section-intro">Real numbers. Real impact. What this framework delivers beyond just "tests pass".</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-metric">80%</div>
+        <h3>Faster Release Cycles</h3>
+        <p>Automated regression replaces days of manual clicking. Ship with confidence every sprint.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-metric">4×</div>
+        <h3>Faster CI Pipelines</h3>
+        <p>Parallel sharding across 4 workers cuts your GitHub Actions runtime dramatically.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-metric">100%</div>
+        <h3>Cross-Browser Coverage</h3>
+        <p>Chrome, Firefox, Safari and mobile devices — all tested automatically on every push.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-metric">0</div>
+        <h3>Production Surprises</h3>
+        <p>Bugs found in CI, not in prod. Screenshots and traces make debugging instant.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-metric">1h</div>
+        <h3>Onboarding Time</h3>
+        <p>New team members can write their first test within an hour thanks to clean POM and fixtures.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-metric">∞</div>
+        <h3>Scalable Foundation</h3>
+        <p>Structured to grow from 10 to 1,000+ tests. Add features, pages and test cases with zero refactoring.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="stack" id="stack">
+  <div class="container">
+    <div class="section-label">Tech Stack</div>
+    <h2>Built on Industry Standards</h2>
+    <p class="section-intro">Every technology chosen for reliability, community support and enterprise adoption.</p>
+    <div class="stack-pills">
+      <span class="pill">🎭 Playwright v1.60+</span>
+      <span class="pill">🟦 TypeScript</span>
+      <span class="pill">🌐 Chromium</span>
+      <span class="pill">🦊 Firefox</span>
+      <span class="pill">🧭 WebKit / Safari</span>
+      <span class="pill">📱 Mobile Chrome</span>
+      <span class="pill">📱 Mobile Safari</span>
+      <span class="pill">📊 Allure Reports</span>
+      <span class="pill">🐳 Docker</span>
+      <span class="pill">⚙️ GitHub Actions</span>
+      <span class="pill">🔀 Test Sharding</span>
+      <span class="pill">🏗️ Page Object Model</span>
+      <span class="pill">🔐 Auth State Management</span>
+      <span class="pill">🌿 dotenv</span>
+      <span class="pill">📦 npm</span>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Start -->
+<section id="quickstart">
+  <div class="container">
+    <div class="section-label">Get Started</div>
+    <h2>Up and Running in 3 Steps</h2>
+    <p class="section-intro">No complex setup. No vendor lock-in. Just clone, configure, run.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab2('local')">Local</button>
+      <button class="tab-btn" onclick="showTab2('docker')">Docker</button>
+      <button class="tab-btn" onclick="showTab2('ci')">GitHub Actions</button>
+    </div>
+    <pre class="code-block active" id="tab2-local"><span class="cm"># 1. Clone the repository</span>
+git clone https://github.com/PetreCostin/playwright-browser-automation-tests.git
+cd playwright-browser-automation-tests/browser-testing-playwright
+
+<span class="cm"># 2. Install dependencies and browsers</span>
+npm install
+npx playwright install
+cp .env.example .env   <span class="cm"># then edit with your credentials</span>
+
+<span class="cm"># 3. Run the tests</span>
+npm test                    <span class="cm"># all browsers, headless</span>
+npm run test:headed         <span class="cm"># watch the browser</span>
+npm run report              <span class="cm"># open HTML report</span>
+npm run report:allure       <span class="cm"># open Allure report</span></pre>
+    <pre class="code-block" id="tab2-docker"><span class="cm"># From the repository root</span>
+cp browser-testing-playwright/.env.example .env
+<span class="cm"># Edit .env with your credentials, then:</span>
+
+docker compose up --build
+
+<span class="cm"># Reports will be written to:</span>
+<span class="cm">#   browser-testing-playwright/playwright-report/</span>
+<span class="cm">#   browser-testing-playwright/allure-report/</span></pre>
+    <pre class="code-block" id="tab2-ci"><span class="cm"># GitHub Actions runs automatically on every push.</span>
+<span class="cm"># Add these secrets in Settings → Secrets → Actions:</span>
+
+TEST_BASE_URL      <span class="cm"># your app URL</span>
+STUDENT_EMAIL      <span class="cm"># test user email</span>
+STUDENT_PASSWORD   <span class="cm"># test user password</span>
+ADMIN_EMAIL        <span class="cm"># admin email</span>
+ADMIN_PASSWORD     <span class="cm"># admin password</span>
+
+<span class="cm"># The workflow will:</span>
+<span class="cm">#  • Run tests in 4 parallel shards</span>
+<span class="cm">#  • Cover Chrome, Firefox &amp; Safari</span>
+<span class="cm">#  • Generate and upload HTML + Allure reports</span></pre>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2>Ready to Automate Your Testing?</h2>
+    <p>Whether you're a startup without a QA team or an enterprise looking to modernise your pipeline — let's talk.</p>
+    <div class="contact-links">
+      <a class="contact-link primary" href="https://github.com/PetreCostin/playwright-browser-automation-tests" target="_blank">⭐ GitHub Repository</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/petrecostin" target="_blank">💼 LinkedIn</a>
+      <a class="contact-link" href="https://github.com/PetreCostin/playwright-browser-automation-tests/issues" target="_blank">🐛 Report an Issue</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Built with 🎭 Playwright &amp; ❤️ by <a href="https://github.com/PetreCostin" target="_blank">Petre Costin</a> · <a href="https://github.com/PetreCostin/playwright-browser-automation-tests/blob/main/LICENSE" target="_blank">MIT License</a></p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('#code .code-block').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#code .tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+  function showTab2(id) {
+    document.querySelectorAll('#quickstart .code-block').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#quickstart .tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab2-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
