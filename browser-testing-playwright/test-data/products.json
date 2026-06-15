@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Sample Product",
+    "slug": "sample-product",
+    "price": "$29.99",
+    "category": "Electronics"
+  },
+  {
+    "name": "Laptop",
+    "slug": "laptop",
+    "price": "$999.99",
+    "category": "Electronics"
+  },
+  {
+    "name": "Wireless Mouse",
+    "slug": "wireless-mouse",
+    "price": "$19.99",
+    "category": "Accessories"
+  }
+]

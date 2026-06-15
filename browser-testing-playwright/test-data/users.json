@@ -8,5 +8,15 @@
     "email": "admin@test.com",
     "password": "Admin123!",
     "role": "admin"
+  },
+  {
+    "email": "guest@test.com",
+    "password": "Guest123",
+    "role": "guest"
+  },
+  {
+    "email": "locked@test.com",
+    "password": "Password123",
+    "role": "locked"
   }
 ]
