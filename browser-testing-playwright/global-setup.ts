@@ -1,7 +1,5 @@
 import { chromium, FullConfig } from '@playwright/test';
-import * as path from 'path';
-
-export const STORAGE_STATE = path.join(__dirname, '.auth/storageState.json');
+import { STORAGE_STATE } from './utils/constants';
 
 async function globalSetup(config: FullConfig) {
   const { baseURL } = config.projects[0].use;

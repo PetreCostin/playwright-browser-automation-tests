@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
-import * as path from 'path';
+import { STORAGE_STATE } from './utils/constants';
 
-export const STORAGE_STATE = path.join(__dirname, '.auth/storageState.json');
+export { STORAGE_STATE };
 
 export default defineConfig({
   testDir: './tests',
