@@ -7,6 +7,7 @@
 [![Playwright](https://img.shields.io/badge/Playwright-1.60+-green?logo=playwright)](https://playwright.dev/)
 [![Docker](https://img.shields.io/badge/Docker-ready-blue?logo=docker)](./browser-testing-playwright/Dockerfile)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-red?logo=githubactions)](./SECURITY.md)
 
 A **production-ready**, enterprise-grade browser test automation suite built with [Playwright](https://playwright.dev/) and TypeScript. Covers Chrome, Firefox, Safari and mobile viewports in parallel — with HTML and Allure reports, Docker support, and a zero-config GitHub Actions CI/CD pipeline.
 
@@ -204,6 +205,61 @@ docker run --rm \
 # Or use Compose (handles env vars and volumes automatically)
 docker compose up --build
 ```
+
+---
+
+## 🛠️ Technologies & Frameworks
+
+### Core
+
+| Tool / Library | Version | Purpose |
+|---|---|---|
+| [Playwright](https://playwright.dev/) | `^1.60.0` | Cross-browser test automation engine |
+| [TypeScript](https://www.typescriptlang.org/) | `^6.0.3` | Statically-typed superset of JavaScript |
+| [Node.js](https://nodejs.org/) | `18 +` | JavaScript runtime |
+| [npm](https://www.npmjs.com/) | `9 +` | Package manager |
+
+### Reporting
+
+| Tool / Library | Version | Purpose |
+|---|---|---|
+| [Allure Playwright](https://allurereport.org/) | `^3.10.0` | Allure reporter plugin for Playwright |
+| [Allure Commandline](https://allurereport.org/) | `^2.42.1` | CLI to generate and serve Allure HTML reports |
+| Playwright HTML Reporter | built-in | Built-in rich HTML test report with trace viewer |
+
+### Configuration & Utilities
+
+| Tool / Library | Version | Purpose |
+|---|---|---|
+| [dotenv](https://github.com/motdotla/dotenv) | `^17.4.2` | Loads environment variables from `.env` at runtime |
+
+### Browsers Tested
+
+| Browser | Device |
+|---|---|
+| Chromium (Chrome) | Desktop |
+| Firefox | Desktop |
+| WebKit (Safari) | Desktop |
+| Chromium | Pixel 5 (Android mobile) |
+| WebKit | iPhone 13 (iOS mobile) |
+
+### Infrastructure & DevOps
+
+| Tool | Purpose |
+|---|---|
+| [Docker](https://www.docker.com/) | Containerised, reproducible test runner (`mcr.microsoft.com/playwright:v1.52.0-noble`) |
+| [Docker Compose](https://docs.docker.com/compose/) | Multi-service orchestration for local and CI runs |
+| [GitHub Actions](https://github.com/features/actions) | CI/CD pipeline — runs tests on every push and PR |
+| [GitHub Pages](https://pages.github.com/) | Hosts the project landing page |
+
+### Design Patterns & Architecture
+
+| Pattern | Description |
+|---|---|
+| **Page Object Model (POM)** | Each UI page is encapsulated in its own TypeScript class |
+| **Fixtures & Dependency Injection** | Playwright fixtures provide authenticated pages to every test |
+| **Global Setup** | One-time login writes session state to disk; tests reuse it |
+| **Parallel Sharding** | 4-shard matrix in CI cuts total pipeline time by ~75 % |
 
 ---
 
