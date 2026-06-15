@@ -1,0 +1,17 @@
+services:
+  playwright:
+    build:
+      context: ./browser-testing-playwright
+      dockerfile: Dockerfile
+    environment:
+      CI: "true"
+      TEST_BASE_URL: ${TEST_BASE_URL:-https://example.com}
+      STUDENT_EMAIL: ${STUDENT_EMAIL:-student@test.com}
+      STUDENT_PASSWORD: ${STUDENT_PASSWORD:-Password123}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@test.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin123!}
+    volumes:
+      - ./browser-testing-playwright/playwright-report:/app/playwright-report
+      - ./browser-testing-playwright/test-results:/app/test-results
+      - ./browser-testing-playwright/allure-results:/app/allure-results
+      - ./browser-testing-playwright/allure-report:/app/allure-report
