@@ -19,7 +19,7 @@
     "allure-commandline": "^2.42.1",
     "allure-playwright": "^3.10.0",
     "dotenv": "^17.4.2",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "name": "browser-testing-playwright",
   "version": "1.0.0",
